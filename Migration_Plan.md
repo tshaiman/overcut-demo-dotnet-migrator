@@ -54,3 +54,12 @@ No `<DotNetCliToolReference>` present anywhere. No vendor/SOAP packages (`<Vendo
 ## 4. CI/CD Notes
 
 This repository contains no `Dockerfile`, `Jenkinsfile`, or CI pipeline definitions, so Phase 9 of the skill (branch-gated `Dockerfile.net8` / SDK image selection) does not apply here. `docker-compose.yml` only provisions SQL Server and MongoDB containers for local testing and needs no changes for .NET 8.
+
+## 5. Build environment note
+
+The installed .NET 8 SDK (`8.0.425`) cannot parse the repo's `.slnx` (XML) solution file at the MSBuild level. Added a classic `dotnet3-migration-demo.sln` referencing all 4 projects so `dotnet restore`/`build`/`test` succeed; see `Migration_ChangeLog.md` Entry 8.
+
+## 6. Verification results
+
+- `dotnet build dotnet3-migration-demo.sln` → **Build succeeded**, 0 errors, 0 non-locale warnings.
+- `dotnet test dotnet3-migration-demo.sln` → **Passed! 94/94 tests.**
