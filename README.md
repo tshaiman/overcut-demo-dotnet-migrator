@@ -6,7 +6,7 @@ A deliberately crafted legacy .NET 3.1 multi-project solution that serves as a t
 
 ## Prerequisites
 
-- [.NET 3.1 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/3.1) (version 3.1.426, pinned via `global.json`)
+- [.NET 8 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) (pinned via `global.json`)
 - [Docker](https://docs.docker.com/get-docker/)
 - [Docker Compose](https://docs.docker.com/compose/install/)
 
@@ -74,4 +74,4 @@ The following patterns are **intentionally embedded** in this codebase. Each one
 dotnet test
 ```
 
-All tests target .NET 3.1 and use xUnit with the EF Core InMemory provider. Zero failures are expected on a clean .NET 3.1 SDK installation.
+All tests target .NET 8 and use xUnit with the EF Core InMemory provider. Zero failures are expected on a clean .NET 8 SDK installation.
