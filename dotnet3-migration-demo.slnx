@@ -1,6 +1,0 @@
-<Solution>
-  <Project Path="LegacyTaskApp.Data/LegacyTaskApp.Data.csproj" />
-  <Project Path="LegacyTaskApp.Domain/LegacyTaskApp.Domain.csproj" />
-  <Project Path="LegacyTaskApp.Tests/LegacyTaskApp.Tests.csproj" />
-  <Project Path="LegacyTaskApp.Web/LegacyTaskApp.Web.csproj" />
-</Solution>
