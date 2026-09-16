@@ -20,8 +20,8 @@ namespace LegacyTaskApp.Web.Middleware
         public async Task InvokeAsync(HttpContext context)
         {
             var correlationId = context.Request.Headers["X-Correlation-Id"].ToString();
-            context.Response.Headers.Add("X-Correlation-Id",
-                string.IsNullOrEmpty(correlationId) ? Guid.NewGuid().ToString() : correlationId);
+            context.Response.Headers["X-Correlation-Id"] =
+                string.IsNullOrEmpty(correlationId) ? Guid.NewGuid().ToString() : correlationId;
             _logger.LogInformation("Request: {Method} {Path} CorrelationId={Id}",
                 context.Request.Method, context.Request.Path, correlationId);
             await _next(context);
